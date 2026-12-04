@@ -1,0 +1,6 @@
+com\example\auction_api\repository\AuctionRepository.class
+com\example\auction_api\controller\TestController.class
+com\example\auction_api\controller\AuctionController.class
+com\example\auction_api\service\AuctionService.class
+com\example\auction_api\AuctionApiApplication.class
+com\example\auction_api\entity\Auction.class
