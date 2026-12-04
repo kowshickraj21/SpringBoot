@@ -1,0 +1,8 @@
+target/
+data/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+*.log
+.DS_Store
