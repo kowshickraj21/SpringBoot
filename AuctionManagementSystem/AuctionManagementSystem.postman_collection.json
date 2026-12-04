@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Auction Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        { "name": "Register user", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"name\": \"David\",\n  \"email\": \"david@example.com\",\n  \"password\": \"secret123\"\n}" },
+          "url": { "raw": "{{baseUrl}}/api/users/register", "host": ["{{baseUrl}}"], "path": ["api", "users", "register"] } } },
+        { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"password123\"\n}" },
+          "url": { "raw": "{{baseUrl}}/api/users/login", "host": ["{{baseUrl}}"], "path": ["api", "users", "login"] } } },
+        { "name": "Get all users", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api", "users"] } } },
+        { "name": "Get user by id", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users/1", "host": ["{{baseUrl}}"], "path": ["api", "users", "1"] } } }
+      ]
+    },
+    {
+      "name": "Auctions",
+      "item": [
+        { "name": "Create auction", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"itemName\": \"Old Bicycle\",\n  \"description\": \"Red road bicycle, good condition\",\n  \"startingPrice\": 80.00,\n  \"endDate\": \"2026-12-31T18:00:00\"\n}" },
+          "url": { "raw": "{{baseUrl}}/api/auctions", "host": ["{{baseUrl}}"], "path": ["api", "auctions"] } } },
+        { "name": "Get all auctions", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/auctions", "host": ["{{baseUrl}}"], "path": ["api", "auctions"] } } },
+        { "name": "Get auction by id", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/auctions/1", "host": ["{{baseUrl}}"], "path": ["api", "auctions", "1"] } } },
+        { "name": "Get closed auction (winner)", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/auctions/4", "host": ["{{baseUrl}}"], "path": ["api", "auctions", "4"] } } },
+        { "name": "Update auction", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"itemName\": \"Vintage Camera (Updated)\",\n  \"description\": \"1960s film camera, new lens cap\",\n  \"startingPrice\": 100.00,\n  \"endDate\": \"2027-01-10T18:00:00\"\n}" },
+          "url": { "raw": "{{baseUrl}}/api/auctions/1", "host": ["{{baseUrl}}"], "path": ["api", "auctions", "1"] } } },
+        { "name": "Delete auction", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/auctions/3", "host": ["{{baseUrl}}"], "path": ["api", "auctions", "3"] } } }
+      ]
+    },
+    {
+      "name": "Bids",
+      "item": [
+        { "name": "Place bid (auction 1, user 3)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"bidAmount\": 200.00\n}" },
+          "url": { "raw": "{{baseUrl}}/api/bids/1/3", "host": ["{{baseUrl}}"], "path": ["api", "bids", "1", "3"] } } },
+        { "name": "Place low bid (should fail)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"bidAmount\": 50.00\n}" },
+          "url": { "raw": "{{baseUrl}}/api/bids/1/3", "host": ["{{baseUrl}}"], "path": ["api", "bids", "1", "3"] } } },
+        { "name": "Bid on ended auction (should fail)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": { "mode": "raw", "raw": "{\n  \"bidAmount\": 999.00\n}" },
+          "url": { "raw": "{{baseUrl}}/api/bids/4/1", "host": ["{{baseUrl}}"], "path": ["api", "bids", "4", "1"] } } },
+        { "name": "Bidding history", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/bids/auction/1", "host": ["{{baseUrl}}"], "path": ["api", "bids", "auction", "1"] } } },
+        { "name": "Highest bid", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/bids/highest/1", "host": ["{{baseUrl}}"], "path": ["api", "bids", "highest", "1"] } } }
+      ]
+    }
+  ]
+}
