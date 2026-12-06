@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create auction | BidSphere</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: navbar}"></div><main class="narrow container"><div th:replace="~{fragments :: messages}"></div><p class="eyebrow">SELL SOMETHING SPECIAL</p><h1>Create an auction</h1><p class="muted">Add the item details and choose when bidding should begin and end.</p>
+<form th:action="@{/auctions}" th:object="${auction}" method="post" class="form panel">
+<label>Item title<input th:field="*{title}" maxlength="140" required placeholder="e.g. Vintage camera"></label>
+<label>Description<textarea th:field="*{description}" rows="5" maxlength="3000" required placeholder="Describe the item's condition and details"></textarea></label>
+<label>Starting price (₹)<input type="number" th:field="*{startingPrice}" min="1" step="0.01" required></label>
+<div class="two-col"><label>Start time<input type="datetime-local" th:field="*{startTime}" required></label><label>End time<input type="datetime-local" th:field="*{endTime}" required></label></div>
+<button class="btn primary" type="submit">Publish auction</button><a class="text-link" th:href="@{/}">Cancel</a></form></main></body></html>

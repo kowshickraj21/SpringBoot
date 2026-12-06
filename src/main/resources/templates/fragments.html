@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar" class="navbar">
+    <a class="brand" th:href="@{/}">Bid<span>Sphere</span></a>
+    <div class="navlinks">
+        <a th:href="@{/}">Explore</a>
+        <a th:href="@{/auctions/new}">Create auction</a>
+        <a th:href="@{/my-auctions}">My auctions</a>
+        <form th:action="@{/logout}" method="post"><button class="link-button" type="submit">Logout</button></form>
+    </div>
+</nav>
+<div th:fragment="messages">
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

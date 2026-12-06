@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Auction details | BidSphere</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments :: navbar}"></div><main class="container detail-layout">
+<section><a class="text-link" th:href="@{/}">← Back to auctions</a><div class="detail-art">✦</div><div class="panel"><p class="eyebrow">AUCTION DESCRIPTION</p><h2 th:text="${auction.title}"></h2><p class="description" th:text="${auction.description}"></p><p class="muted" th:text="'Listed by ' + ${auction.seller.username}"></p></div>
+<div class="panel history"><h2>Bid history</h2><div class="empty" th:if="${#lists.isEmpty(bids)}">No bids have been placed yet.</div><div class="bid-line" th:each="b : ${bids}"><span th:text="${b.bidder.username}"></span><strong th:text="'₹' + ${#numbers.formatDecimal(b.amount,1,2)}"></strong><small th:text="${#temporals.format(b.bidTime,'dd MMM yyyy, HH:mm')}"></small></div></div></section>
+<aside class="panel bid-panel"><span class="status" th:text="${auction.status}"></span><p class="eyebrow">CURRENT HIGHEST BID</p><div class="big-price" th:text="'₹' + ${#numbers.formatDecimal(auction.currentPrice,1,2)}"></div>
+<p class="muted" th:text="'Starting at ₹' + ${#numbers.formatDecimal(auction.startingPrice,1,2)}"></p><hr>
+<p><small>STARTS</small><br><strong th:text="${#temporals.format(auction.startTime,'dd MMM yyyy, HH:mm')}"></strong></p>
+<p><small>ENDS</small><br><strong th:text="${#temporals.format(auction.endTime,'dd MMM yyyy, HH:mm')}"></strong></p>
+<div th:if="${!isSeller && auction.status == 'LIVE'}"><form th:action="@{/auctions/{id}/bid(id=${auction.id})}" method="post" class="form"><label>Your bid (₹)<input type="number" name="amount" th:attr="min=${auction.currentPrice + 0.01}" step="0.01" required></label><button class="btn primary full" type="submit">Place bid</button></form></div>
+<div th:if="${isSeller && auction.status != 'CLOSED' && auction.status != 'CANCELLED'}"><form th:action="@{/auctions/{id}/close(id=${auction.id})}" method="post"><button class="btn danger full" type="submit">Close auction</button></form></div>
+<div th:if="${auction.winner != null}" class="winner">Winner: <strong th:text="${auction.winner.username}"></strong></div>
+<div th:replace="~{fragments :: messages}"></div></aside></main></body></html>

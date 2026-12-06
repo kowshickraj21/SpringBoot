@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BidSphere | Auctions</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+<main class="container">
+    <section class="hero">
+        <div><p class="eyebrow">THE MARKETPLACE FOR GREAT FINDS</p><h1>Discover it.<br><span>Bid for it.</span></h1>
+        <p class="hero-copy">Explore unique items, compete fairly, and make your next great find yours.</p>
+        <a class="btn primary" th:href="@{/auctions/new}">Start an auction</a></div>
+        <div class="hero-art"><div class="art-circle">BID<br>SMART</div><div class="floating-tag">Your next find awaits ↗</div></div>
+    </section>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="section-heading"><div><p class="eyebrow">LIVE MARKETPLACE</p><h2>Explore auctions</h2></div><span class="muted" th:text="${#lists.size(auctions)} + ' listings'"></span></div>
+    <div class="empty" th:if="${#lists.isEmpty(auctions)}">No auctions yet. Create the first listing.</div>
+    <section class="auction-grid">
+        <article class="auction-card" th:each="a : ${auctions}">
+            <div class="card-top"><span class="status" th:text="${a.status}"></span><span class="lot" th:text="'LOT #' + ${a.id}"></span></div>
+            <div class="item-art"><span>✦</span></div>
+            <div class="card-content"><h3 th:text="${a.title}"></h3><p class="description" th:text="${a.description}"></p>
+                <div class="price-row"><div><small>CURRENT BID</small><strong th:text="'₹' + ${#numbers.formatDecimal(a.currentPrice,1,2)}"></strong></div>
+                    <a class="btn outline" th:href="@{/auctions/{id}(id=${a.id})}">View auction</a></div>
+                <p class="seller" th:text="'Seller: ' + ${a.seller.username}"></p>
+            </div>
+        </article>
+    </section>
+</main>
+<footer>BidSphere · Auction Management System</footer>
+</body></html>
